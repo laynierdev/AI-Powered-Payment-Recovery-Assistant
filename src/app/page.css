@@ -1,0 +1,31 @@
+
+
+.demo-btn-primary {
+        background-color: #55828B !important;
+        width: 162px;
+        height: 40px;
+        color: white !important;
+        border: none;
+        border-radius: 50px;
+        padding: 5px 10px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.7s ease;
+
+}
+
+.animate-in {
+        animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+        from {
+                opacity: 0;
+                transform: translateY(20px);
+        }
+        to {
+                opacity: 1;
+                transform: translateY(0);
+        }
+}

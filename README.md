@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 AI-Powered Payment Recovery Assistant
 
-## Getting Started
+An intelligent decision-support system designed to minimize revenue leakage. This POC analyzes failed Stripe transactions in real-time, diagnoses technical or financial root causes using Generative AI, and drafts personalized recovery communications.
 
-First, run the development server:
+## 🧠 The Problem
+Failed payments often result in churn because businesses fail to provide timely, specific, and empathetic guidance to customers. Manual intervention is slow and inconsistent.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🛠️ The Solution
+This assistant bridges the gap between raw transaction errors and customer success by:
+1. **Intercepting** failed Stripe Payment Intents.
+2. **Analyzing** failure metadata with Google Gemini 2.5 Flash.
+3. **Categorizing** risk and suggesting immediate recovery actions.
+4. **Drafting** context-aware emails to re-engage the customer.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🏗️ Tech Stack
+- **Framework:** Next.js 15 (App Router)
+- **Runtime:** Node.js
+- **Payment Gateway:** Stripe API
+- **AI Engine:** Google Generative AI (Gemini 2.5 Flash)
+- **Language:** TypeScript (Strict Mode)
+- **Styling:** Custom CSS + Bootstrap-ready components
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚦 Key Features
+- **Heuristic-AI Diagnosis:** Translates cryptic error codes (e.g., `insufficient_funds`, `card_velocity_exceeded`) into plain language.
+- **Dynamic Risk Assessment:** Flags transactions as Low, Medium, or High risk based on failure history and intent data.
+- **Smart Communication:** One-click email drafting tailored to the specific reason for failure.
+- **Resilient Backend:** Implemented with lazy-initialization and robust error handling for external API spikes (503/404 handling).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Getting Started
 
-## Learn More
+### 1. Prerequisites
+- Node.js 18+
+- A Stripe Secret Key (Test mode recommended)
+- A Google AI (Gemini) API Key
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 2. Environment Setup
+Create a `.env.local` file in the root directory:
+```env
+STRIPE_SK_KEY=sk_test_your_key_here
+GOOGLE_GENERATIVE_AI_API_KEY=your_gemini_key_here
